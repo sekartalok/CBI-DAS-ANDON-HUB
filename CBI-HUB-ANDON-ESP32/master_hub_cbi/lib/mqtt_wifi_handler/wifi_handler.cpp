@@ -31,17 +31,18 @@ int wifi_mqtt_handler::wifi_connect(void){
 int wifi_mqtt_handler:: mqtt_handler_init(void){
     if(wifi_connect()){return 1; }
 
-    handler_queue = xQueueCreate(0xFF, sizeof(uint8_t));
+    handler_queue = xQueueCreate(0xFF, sizeof(uint16_t));
     
     if (handler_queue == NULL) { return 1; }
    
     
     mqtt.subscribe("sensor/raw_byte", [](const char * topic, const char * payload) {
-        uint8_t val = (uint8_t)atoi(payload);
-        xQueueSend(handler_queue, &val, pdMS_TO_TICKS(10));
+        uint16_t val = (uint16_t)strtoul(payload, NULL, 16);
+        xQueueSend(handler_queue, &val, pdMS_TO_TICKS(0));
 
 
     });
+    mqtt.begin();
     return 0;
 
     

@@ -6,6 +6,7 @@
 
 class wifi_mqtt_handler{
 private:
+BaseType_t xHigherPriorityTaskWoken;
 
 
 int ip_config(void);
